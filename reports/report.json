@@ -1,154 +1,73 @@
 {
   "summary": {
-    "total_records": 14,
-    "complete_records": 4,
-    "incomplete_records": 10,
-    "duplicate_title_groups": 1,
-    "duplicate_doi_groups": 1
+    "total_records": 26,
+    "complete_records": 7,
+    "incomplete_records": 19,
+    "duplicate_title_groups": 3,
+    "duplicate_doi_groups": 2,
+    "records_without_authors": 1
   },
   "authors": {
-    "vaswani, ashish": {
-      "display_name": "Vaswani, Ashish",
-      "paper_count": 1,
+    "a kumar": {
+      "display_name": "A. Kumar",
+      "publication_count": 4,
+      "paper_count": 4,
       "years": [
-        "2017"
+        "2020",
+        "2021",
+        "2022",
+        "2030"
       ],
       "titles": [
-        "Attention Is All You Need"
-      ]
+        "Deep Learning for NLP",
+        "DEEP LEARNING FOR NLP!",
+        "deep learning, for NLP",
+        "The Deep-Learning for NLP",
+        "Café Methods",
+        "Cafe Methods",
+        "DOI Prefix Normalization Sample",
+        "Future Publication Sample"
+      ],
+      "source_files": [
+        "sample_data\\paper_13_title_normalization.txt#0",
+        "sample_data\\paper_13_title_normalization.txt#1",
+        "sample_data\\paper_13_title_normalization.txt#2",
+        "sample_data\\paper_13_title_normalization.txt#3",
+        "sample_data\\paper_13_title_normalization.txt#4",
+        "sample_data\\paper_13_title_normalization.txt#5",
+        "sample_data\\paper_14_doi_forms.txt#0",
+        "sample_data\\paper_14_doi_forms.txt#1",
+        "sample_data\\paper_14_doi_forms.txt#2",
+        "sample_data\\paper_14_doi_forms.txt#3",
+        "sample_data\\paper_15_custom_year_range.txt#1"
+      ],
+      "merged_names": [
+        "Kumar, A.",
+        "a kumar"
+      ],
+      "duplicate_records": 7
     },
-    "shazeer, noam": {
-      "display_name": "Shazeer, Noam",
-      "paper_count": 1,
+    "charles babbage": {
+      "display_name": "Babbage, Charles",
+      "publication_count": 2,
+      "paper_count": 2,
       "years": [
-        "2017"
+        "1850"
       ],
       "titles": [
-        "Attention Is All You Need"
-      ]
-    },
-    "parmar, niki": {
-      "display_name": "Parmar, Niki",
-      "paper_count": 1,
-      "years": [
-        "2017"
+        "Pre-Modern Computing Concepts",
+        "Historical Computing"
       ],
-      "titles": [
-        "Attention Is All You Need"
-      ]
-    },
-    "hoffmann, jordan": {
-      "display_name": "Hoffmann, Jordan",
-      "paper_count": 1,
-      "years": [
-        "2022"
+      "source_files": [
+        "sample_data\\paper_05_invalid_years.txt#2",
+        "sample_data\\paper_15_custom_year_range.txt#0"
       ],
-      "titles": [
-        "Scaling Language Models: Methods, Analysis and Insights"
-      ]
+      "merged_names": [],
+      "duplicate_records": 0
     },
-    "borgeaud, sebastian": {
-      "display_name": "Borgeaud, Sebastian",
-      "paper_count": 1,
-      "years": [
-        "2022"
-      ],
-      "titles": [
-        "Scaling Language Models: Methods, Analysis and Insights"
-      ]
-    },
-    "mensch, arthur": {
-      "display_name": "Mensch, Arthur",
-      "paper_count": 1,
-      "years": [
-        "2022"
-      ],
-      "titles": [
-        "Scaling Language Models: Methods, Analysis and Insights"
-      ]
-    },
-    "buchatskaya, elena": {
-      "display_name": "Buchatskaya, Elena",
-      "paper_count": 1,
-      "years": [
-        "2022"
-      ],
-      "titles": [
-        "Scaling Language Models: Methods, Analysis and Insights"
-      ]
-    },
-    "cai, trevor": {
-      "display_name": "Cai, Trevor",
-      "paper_count": 1,
-      "years": [
-        "2022"
-      ],
-      "titles": [
-        "Scaling Language Models: Methods, Analysis and Insights"
-      ]
-    },
-    "rutherford, eliza": {
-      "display_name": "Rutherford, Eliza",
-      "paper_count": 1,
-      "years": [
-        "2022"
-      ],
-      "titles": [
-        "Scaling Language Models: Methods, Analysis and Insights"
-      ]
-    },
-    "devlin, jacob": {
-      "display_name": "Devlin, Jacob",
-      "paper_count": 1,
-      "years": [
-        "2019"
-      ],
-      "titles": [
-        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
-      ]
-    },
-    "chang, ming-wei": {
-      "display_name": "Chang, Ming-Wei",
-      "paper_count": 1,
-      "years": [
-        "2019"
-      ],
-      "titles": [
-        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
-      ]
-    },
-    "lee, kenton": {
-      "display_name": "Lee, Kenton",
-      "paper_count": 1,
-      "years": [
-        "2019"
-      ],
-      "titles": [
-        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
-      ]
-    },
-    "toutanova, kristina": {
-      "display_name": "Toutanova, Kristina",
-      "paper_count": 1,
-      "years": [
-        "2019"
-      ],
-      "titles": [
-        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
-      ]
-    },
-    "srivastava, nitish": {
-      "display_name": "Srivastava, Nitish",
-      "paper_count": 1,
-      "years": [
-        "2014"
-      ],
-      "titles": [
-        "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
-      ]
-    },
-    "hinton, geoffrey": {
+    "geoffrey hinton": {
       "display_name": "Hinton, Geoffrey",
+      "publication_count": 2,
       "paper_count": 2,
       "years": [
         "2012",
@@ -157,10 +76,17 @@
       "titles": [
         "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
         "Convolutional Neural Networks for Image Recognition"
-      ]
+      ],
+      "source_files": [
+        "sample_data\\paper_04_missing_doi.txt",
+        "sample_data\\paper_11_missing_fields.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
     },
-    "krizhevsky, alex": {
+    "alex krizhevsky": {
       "display_name": "Krizhevsky, Alex",
+      "publication_count": 2,
       "paper_count": 2,
       "years": [
         "2012",
@@ -169,10 +95,17 @@
       "titles": [
         "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
         "Convolutional Neural Networks for Image Recognition"
-      ]
+      ],
+      "source_files": [
+        "sample_data\\paper_04_missing_doi.txt",
+        "sample_data\\paper_11_missing_fields.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
     },
-    "sutskever, ilya": {
+    "ilya sutskever": {
       "display_name": "Sutskever, Ilya",
+      "publication_count": 2,
       "paper_count": 2,
       "years": [
         "2012",
@@ -181,155 +114,1017 @@
       "titles": [
         "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
         "Convolutional Neural Networks for Image Recognition"
-      ]
+      ],
+      "source_files": [
+        "sample_data\\paper_04_missing_doi.txt",
+        "sample_data\\paper_11_missing_fields.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
     },
-    "salakhutdinov, ruslan": {
+    "yoshua bengio": {
+      "display_name": "Bengio, Yoshua",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2015"
+      ],
+      "titles": [
+        "Réseaux de Neurones & Apprentissage Profond"
+      ],
+      "source_files": [
+        "sample_data\\paper_10_html_entities.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "sebastian borgeaud": {
+      "display_name": "Borgeaud, Sebastian",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "elena buchatskaya": {
+      "display_name": "Buchatskaya, Elena",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "trevor cai": {
+      "display_name": "Cai, Trevor",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "ming-wei chang": {
+      "display_name": "Chang, Ming-Wei",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2019"
+      ],
+      "titles": [
+        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+      ],
+      "source_files": [
+        "sample_data\\paper_03_many_authors_text.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "ronan collobert": {
+      "display_name": "Collobert, Ronan",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2008"
+      ],
+      "titles": [
+        "Deep Learning for NLP",
+        "DEEP LEARNING FOR NLP!"
+      ],
+      "source_files": [
+        "sample_data\\paper_06_dup_title_a.html",
+        "sample_data\\paper_07_dup_title_b.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 1
+    },
+    "jacob devlin": {
+      "display_name": "Devlin, Jacob",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2019"
+      ],
+      "titles": [
+        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+      ],
+      "source_files": [
+        "sample_data\\paper_03_many_authors_text.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "ian goodfellow": {
+      "display_name": "Goodfellow, Ian",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2014"
+      ],
+      "titles": [
+        "Generative Adversarial Networks: A Survey",
+        "Generative Adversarial Nets - Original Paper"
+      ],
+      "source_files": [
+        "sample_data\\paper_08_dup_doi.html",
+        "sample_data\\paper_09_doi_formats.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 1
+    },
+    "jordan hoffmann": {
+      "display_name": "Hoffmann, Jordan",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "yann lecun": {
+      "display_name": "Lecün, Yann",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2015"
+      ],
+      "titles": [
+        "Réseaux de Neurones & Apprentissage Profond"
+      ],
+      "source_files": [
+        "sample_data\\paper_10_html_entities.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "kenton lee": {
+      "display_name": "Lee, Kenton",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2019"
+      ],
+      "titles": [
+        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+      ],
+      "source_files": [
+        "sample_data\\paper_03_many_authors_text.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "warren mcculloch": {
+      "display_name": "McCulloch, Warren",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [],
+      "titles": [
+        "Neural Networks in Historical Perspective"
+      ],
+      "source_files": [
+        "sample_data\\paper_05_invalid_years.txt#1"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "arthur mensch": {
+      "display_name": "Mensch, Arthur",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "mehdi mirza": {
+      "display_name": "Mirza, Mehdi",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2014"
+      ],
+      "titles": [
+        "Generative Adversarial Networks: A Survey",
+        "Generative Adversarial Nets - Original Paper"
+      ],
+      "source_files": [
+        "sample_data\\paper_08_dup_doi.html",
+        "sample_data\\paper_09_doi_formats.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 1
+    },
+    "niki parmar": {
+      "display_name": "Parmar, Niki",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2017"
+      ],
+      "titles": [
+        "Attention Is All You Need"
+      ],
+      "source_files": [
+        "sample_data\\paper_01_valid.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "walter pitts": {
+      "display_name": "Pitts, Walter",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [],
+      "titles": [
+        "Neural Networks in Historical Perspective"
+      ],
+      "source_files": [
+        "sample_data\\paper_05_invalid_years.txt#1"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "jean pouget-abadie": {
+      "display_name": "Pouget-Abadie, Jean",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2014"
+      ],
+      "titles": [
+        "Generative Adversarial Networks: A Survey",
+        "Generative Adversarial Nets - Original Paper"
+      ],
+      "source_files": [
+        "sample_data\\paper_08_dup_doi.html",
+        "sample_data\\paper_09_doi_formats.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 1
+    },
+    "eliza rutherford": {
+      "display_name": "Rutherford, Eliza",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "ruslan salakhutdinov": {
       "display_name": "Salakhutdinov, Ruslan",
+      "publication_count": 1,
       "paper_count": 1,
       "years": [
         "2014"
       ],
       "titles": [
         "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
-      ]
+      ],
+      "source_files": [
+        "sample_data\\paper_04_missing_doi.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
     },
-    "turing, alan": {
+    "noam shazeer": {
+      "display_name": "Shazeer, Noam",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2017"
+      ],
+      "titles": [
+        "Attention Is All You Need"
+      ],
+      "source_files": [
+        "sample_data\\paper_01_valid.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "nitish srivastava": {
+      "display_name": "Srivastava, Nitish",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2014"
+      ],
+      "titles": [
+        "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
+      ],
+      "source_files": [
+        "sample_data\\paper_04_missing_doi.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "kristina toutanova": {
+      "display_name": "Toutanova, Kristina",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2019"
+      ],
+      "titles": [
+        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+      ],
+      "source_files": [
+        "sample_data\\paper_03_many_authors_text.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    "alan turing": {
       "display_name": "Turing, Alan",
+      "publication_count": 1,
       "paper_count": 1,
       "years": [],
       "titles": [
         "Early Foundations of Artificial Intelligence"
-      ]
-    },
-    "mcculloch, warren": {
-      "display_name": "McCulloch, Warren",
-      "paper_count": 1,
-      "years": [],
-      "titles": [
-        "Neural Networks in Historical Perspective"
-      ]
-    },
-    "pitts, walter": {
-      "display_name": "Pitts, Walter",
-      "paper_count": 1,
-      "years": [],
-      "titles": [
-        "Neural Networks in Historical Perspective"
-      ]
-    },
-    "babbage, charles": {
-      "display_name": "Babbage, Charles",
-      "paper_count": 1,
-      "years": [],
-      "titles": [
-        "Pre-Modern Computing Concepts"
-      ]
-    },
-    "collobert, ronan": {
-      "display_name": "Collobert, Ronan",
-      "paper_count": 2,
-      "years": [
-        "2008"
       ],
-      "titles": [
-        "Deep Learning for NLP",
-        "DEEP LEARNING FOR NLP!"
-      ]
-    },
-    "weston, jason": {
-      "display_name": "Weston, Jason",
-      "paper_count": 2,
-      "years": [
-        "2008"
+      "source_files": [
+        "sample_data\\paper_05_invalid_years.txt#0"
       ],
-      "titles": [
-        "Deep Learning for NLP",
-        "DEEP LEARNING FOR NLP!"
-      ]
+      "merged_names": [],
+      "duplicate_records": 0
     },
-    "goodfellow, ian": {
-      "display_name": "Goodfellow, Ian",
-      "paper_count": 2,
-      "years": [
-        "2014"
-      ],
-      "titles": [
-        "Generative Adversarial Networks: A Survey",
-        "Generative Adversarial Nets - Original Paper"
-      ]
-    },
-    "pouget-abadie, jean": {
-      "display_name": "Pouget-Abadie, Jean",
-      "paper_count": 2,
-      "years": [
-        "2014"
-      ],
-      "titles": [
-        "Generative Adversarial Networks: A Survey",
-        "Generative Adversarial Nets - Original Paper"
-      ]
-    },
-    "mirza, mehdi": {
-      "display_name": "Mirza, Mehdi",
-      "paper_count": 2,
-      "years": [
-        "2014"
-      ],
-      "titles": [
-        "Generative Adversarial Networks: A Survey",
-        "Generative Adversarial Nets - Original Paper"
-      ]
-    },
-    "xu, bing": {
-      "display_name": "Xu, Bing",
+    "ashish vaswani": {
+      "display_name": "Vaswani, Ashish",
+      "publication_count": 1,
       "paper_count": 1,
       "years": [
-        "2014"
+        "2017"
       ],
       "titles": [
-        "Generative Adversarial Nets - Original Paper"
-      ]
+        "Attention Is All You Need"
+      ],
+      "source_files": [
+        "sample_data\\paper_01_valid.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
     },
-    "warde-farley, david": {
+    "david warde-farley": {
       "display_name": "Warde-Farley, David",
+      "publication_count": 1,
       "paper_count": 1,
       "years": [
         "2014"
       ],
       "titles": [
         "Generative Adversarial Nets - Original Paper"
-      ]
+      ],
+      "source_files": [
+        "sample_data\\paper_09_doi_formats.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
     },
-    "lecün, yann": {
-      "display_name": "Lecün, Yann",
+    "jason weston": {
+      "display_name": "Weston, Jason",
+      "publication_count": 1,
       "paper_count": 1,
       "years": [
-        "2015"
+        "2008"
       ],
       "titles": [
-        "Réseaux de Neurones & Apprentissage Profond"
-      ]
+        "Deep Learning for NLP",
+        "DEEP LEARNING FOR NLP!"
+      ],
+      "source_files": [
+        "sample_data\\paper_06_dup_title_a.html",
+        "sample_data\\paper_07_dup_title_b.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 1
     },
-    "bengio, yoshua": {
-      "display_name": "Bengio, Yoshua",
+    "bing xu": {
+      "display_name": "Xu, Bing",
+      "publication_count": 1,
       "paper_count": 1,
       "years": [
-        "2015"
+        "2014"
       ],
       "titles": [
-        "Réseaux de Neurones & Apprentissage Profond"
-      ]
+        "Generative Adversarial Nets - Original Paper"
+      ],
+      "source_files": [
+        "sample_data\\paper_09_doi_formats.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
     }
   },
+  "author_counts": [
+    {
+      "display_name": "A. Kumar",
+      "publication_count": 4,
+      "paper_count": 4,
+      "years": [
+        "2020",
+        "2021",
+        "2022",
+        "2030"
+      ],
+      "titles": [
+        "Deep Learning for NLP",
+        "DEEP LEARNING FOR NLP!",
+        "deep learning, for NLP",
+        "The Deep-Learning for NLP",
+        "Café Methods",
+        "Cafe Methods",
+        "DOI Prefix Normalization Sample",
+        "Future Publication Sample"
+      ],
+      "source_files": [
+        "sample_data\\paper_13_title_normalization.txt#0",
+        "sample_data\\paper_13_title_normalization.txt#1",
+        "sample_data\\paper_13_title_normalization.txt#2",
+        "sample_data\\paper_13_title_normalization.txt#3",
+        "sample_data\\paper_13_title_normalization.txt#4",
+        "sample_data\\paper_13_title_normalization.txt#5",
+        "sample_data\\paper_14_doi_forms.txt#0",
+        "sample_data\\paper_14_doi_forms.txt#1",
+        "sample_data\\paper_14_doi_forms.txt#2",
+        "sample_data\\paper_14_doi_forms.txt#3",
+        "sample_data\\paper_15_custom_year_range.txt#1"
+      ],
+      "merged_names": [
+        "Kumar, A.",
+        "a kumar"
+      ],
+      "duplicate_records": 7
+    },
+    {
+      "display_name": "Babbage, Charles",
+      "publication_count": 2,
+      "paper_count": 2,
+      "years": [
+        "1850"
+      ],
+      "titles": [
+        "Pre-Modern Computing Concepts",
+        "Historical Computing"
+      ],
+      "source_files": [
+        "sample_data\\paper_05_invalid_years.txt#2",
+        "sample_data\\paper_15_custom_year_range.txt#0"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Hinton, Geoffrey",
+      "publication_count": 2,
+      "paper_count": 2,
+      "years": [
+        "2012",
+        "2014"
+      ],
+      "titles": [
+        "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+        "Convolutional Neural Networks for Image Recognition"
+      ],
+      "source_files": [
+        "sample_data\\paper_04_missing_doi.txt",
+        "sample_data\\paper_11_missing_fields.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Krizhevsky, Alex",
+      "publication_count": 2,
+      "paper_count": 2,
+      "years": [
+        "2012",
+        "2014"
+      ],
+      "titles": [
+        "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+        "Convolutional Neural Networks for Image Recognition"
+      ],
+      "source_files": [
+        "sample_data\\paper_04_missing_doi.txt",
+        "sample_data\\paper_11_missing_fields.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Sutskever, Ilya",
+      "publication_count": 2,
+      "paper_count": 2,
+      "years": [
+        "2012",
+        "2014"
+      ],
+      "titles": [
+        "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+        "Convolutional Neural Networks for Image Recognition"
+      ],
+      "source_files": [
+        "sample_data\\paper_04_missing_doi.txt",
+        "sample_data\\paper_11_missing_fields.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Bengio, Yoshua",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2015"
+      ],
+      "titles": [
+        "Réseaux de Neurones & Apprentissage Profond"
+      ],
+      "source_files": [
+        "sample_data\\paper_10_html_entities.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Borgeaud, Sebastian",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Buchatskaya, Elena",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Cai, Trevor",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Chang, Ming-Wei",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2019"
+      ],
+      "titles": [
+        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+      ],
+      "source_files": [
+        "sample_data\\paper_03_many_authors_text.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Collobert, Ronan",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2008"
+      ],
+      "titles": [
+        "Deep Learning for NLP",
+        "DEEP LEARNING FOR NLP!"
+      ],
+      "source_files": [
+        "sample_data\\paper_06_dup_title_a.html",
+        "sample_data\\paper_07_dup_title_b.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 1
+    },
+    {
+      "display_name": "Devlin, Jacob",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2019"
+      ],
+      "titles": [
+        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+      ],
+      "source_files": [
+        "sample_data\\paper_03_many_authors_text.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Goodfellow, Ian",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2014"
+      ],
+      "titles": [
+        "Generative Adversarial Networks: A Survey",
+        "Generative Adversarial Nets - Original Paper"
+      ],
+      "source_files": [
+        "sample_data\\paper_08_dup_doi.html",
+        "sample_data\\paper_09_doi_formats.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 1
+    },
+    {
+      "display_name": "Hoffmann, Jordan",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Lecün, Yann",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2015"
+      ],
+      "titles": [
+        "Réseaux de Neurones & Apprentissage Profond"
+      ],
+      "source_files": [
+        "sample_data\\paper_10_html_entities.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Lee, Kenton",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2019"
+      ],
+      "titles": [
+        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+      ],
+      "source_files": [
+        "sample_data\\paper_03_many_authors_text.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "McCulloch, Warren",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [],
+      "titles": [
+        "Neural Networks in Historical Perspective"
+      ],
+      "source_files": [
+        "sample_data\\paper_05_invalid_years.txt#1"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Mensch, Arthur",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Mirza, Mehdi",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2014"
+      ],
+      "titles": [
+        "Generative Adversarial Networks: A Survey",
+        "Generative Adversarial Nets - Original Paper"
+      ],
+      "source_files": [
+        "sample_data\\paper_08_dup_doi.html",
+        "sample_data\\paper_09_doi_formats.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 1
+    },
+    {
+      "display_name": "Parmar, Niki",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2017"
+      ],
+      "titles": [
+        "Attention Is All You Need"
+      ],
+      "source_files": [
+        "sample_data\\paper_01_valid.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Pitts, Walter",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [],
+      "titles": [
+        "Neural Networks in Historical Perspective"
+      ],
+      "source_files": [
+        "sample_data\\paper_05_invalid_years.txt#1"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Pouget-Abadie, Jean",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2014"
+      ],
+      "titles": [
+        "Generative Adversarial Networks: A Survey",
+        "Generative Adversarial Nets - Original Paper"
+      ],
+      "source_files": [
+        "sample_data\\paper_08_dup_doi.html",
+        "sample_data\\paper_09_doi_formats.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 1
+    },
+    {
+      "display_name": "Rutherford, Eliza",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2022"
+      ],
+      "titles": [
+        "Scaling Language Models: Methods, Analysis and Insights"
+      ],
+      "source_files": [
+        "sample_data\\paper_02_many_authors.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Salakhutdinov, Ruslan",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2014"
+      ],
+      "titles": [
+        "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
+      ],
+      "source_files": [
+        "sample_data\\paper_04_missing_doi.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Shazeer, Noam",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2017"
+      ],
+      "titles": [
+        "Attention Is All You Need"
+      ],
+      "source_files": [
+        "sample_data\\paper_01_valid.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Srivastava, Nitish",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2014"
+      ],
+      "titles": [
+        "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
+      ],
+      "source_files": [
+        "sample_data\\paper_04_missing_doi.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Toutanova, Kristina",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2019"
+      ],
+      "titles": [
+        "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+      ],
+      "source_files": [
+        "sample_data\\paper_03_many_authors_text.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Turing, Alan",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [],
+      "titles": [
+        "Early Foundations of Artificial Intelligence"
+      ],
+      "source_files": [
+        "sample_data\\paper_05_invalid_years.txt#0"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Vaswani, Ashish",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2017"
+      ],
+      "titles": [
+        "Attention Is All You Need"
+      ],
+      "source_files": [
+        "sample_data\\paper_01_valid.html"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Warde-Farley, David",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2014"
+      ],
+      "titles": [
+        "Generative Adversarial Nets - Original Paper"
+      ],
+      "source_files": [
+        "sample_data\\paper_09_doi_formats.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    },
+    {
+      "display_name": "Weston, Jason",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2008"
+      ],
+      "titles": [
+        "Deep Learning for NLP",
+        "DEEP LEARNING FOR NLP!"
+      ],
+      "source_files": [
+        "sample_data\\paper_06_dup_title_a.html",
+        "sample_data\\paper_07_dup_title_b.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 1
+    },
+    {
+      "display_name": "Xu, Bing",
+      "publication_count": 1,
+      "paper_count": 1,
+      "years": [
+        "2014"
+      ],
+      "titles": [
+        "Generative Adversarial Nets - Original Paper"
+      ],
+      "source_files": [
+        "sample_data\\paper_09_doi_formats.txt"
+      ],
+      "merged_names": [],
+      "duplicate_records": 0
+    }
+  ],
+  "records_without_authors": 1,
   "years": {
+    "1850": 2,
     "2008": 2,
     "2012": 1,
     "2014": 3,
     "2015": 1,
     "2017": 1,
     "2019": 1,
-    "2022": 1,
-    "Unknown/Invalid": 4
+    "2020": 4,
+    "2021": 2,
+    "2022": 5,
+    "2030": 1,
+    "Unknown/Invalid": 3
   },
   "incomplete": [
     {
@@ -366,20 +1161,15 @@
       "completeness_pct": 83.3
     },
     {
-      "source_file": "sample_data\\paper_05_invalid_years.txt#2",
-      "title": "Pre-Modern Computing Concepts",
-      "missing_fields": [],
-      "issues": [
-        "Invalid year: '1850'"
-      ],
-      "completeness_pct": 83.3
-    },
-    {
       "source_file": "sample_data\\paper_06_dup_title_a.html",
       "title": "Deep Learning for NLP",
       "missing_fields": [],
       "issues": [
-        "Duplicate title with paper_07_dup_title_b.txt"
+        "Duplicate title with paper_07_dup_title_b.txt",
+        "Duplicate title with paper_13_title_normalization.txt#0",
+        "Duplicate title with paper_13_title_normalization.txt#1",
+        "Duplicate title with paper_13_title_normalization.txt#2",
+        "Duplicate title with paper_13_title_normalization.txt#3"
       ],
       "completeness_pct": 100.0
     },
@@ -388,7 +1178,11 @@
       "title": "DEEP LEARNING FOR NLP!",
       "missing_fields": [],
       "issues": [
-        "Duplicate title with paper_06_dup_title_a.html"
+        "Duplicate title with paper_06_dup_title_a.html",
+        "Duplicate title with paper_13_title_normalization.txt#0",
+        "Duplicate title with paper_13_title_normalization.txt#1",
+        "Duplicate title with paper_13_title_normalization.txt#2",
+        "Duplicate title with paper_13_title_normalization.txt#3"
       ],
       "completeness_pct": 100.0
     },
@@ -443,6 +1237,132 @@
         "Missing abstract"
       ],
       "completeness_pct": 0.0
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#0",
+      "title": "Deep Learning for NLP",
+      "missing_fields": [],
+      "issues": [
+        "Duplicate title with paper_06_dup_title_a.html",
+        "Duplicate title with paper_07_dup_title_b.txt",
+        "Duplicate title with paper_13_title_normalization.txt#1",
+        "Duplicate title with paper_13_title_normalization.txt#2",
+        "Duplicate title with paper_13_title_normalization.txt#3"
+      ],
+      "completeness_pct": 100.0
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#1",
+      "title": "DEEP LEARNING FOR NLP!",
+      "missing_fields": [],
+      "issues": [
+        "Duplicate title with paper_06_dup_title_a.html",
+        "Duplicate title with paper_07_dup_title_b.txt",
+        "Duplicate title with paper_13_title_normalization.txt#0",
+        "Duplicate title with paper_13_title_normalization.txt#2",
+        "Duplicate title with paper_13_title_normalization.txt#3"
+      ],
+      "completeness_pct": 100.0
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#2",
+      "title": "deep learning, for NLP",
+      "missing_fields": [],
+      "issues": [
+        "Duplicate title with paper_06_dup_title_a.html",
+        "Duplicate title with paper_07_dup_title_b.txt",
+        "Duplicate title with paper_13_title_normalization.txt#0",
+        "Duplicate title with paper_13_title_normalization.txt#1",
+        "Duplicate title with paper_13_title_normalization.txt#3"
+      ],
+      "completeness_pct": 100.0
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#3",
+      "title": "The Deep-Learning for NLP",
+      "missing_fields": [],
+      "issues": [
+        "Duplicate title with paper_06_dup_title_a.html",
+        "Duplicate title with paper_07_dup_title_b.txt",
+        "Duplicate title with paper_13_title_normalization.txt#0",
+        "Duplicate title with paper_13_title_normalization.txt#1",
+        "Duplicate title with paper_13_title_normalization.txt#2"
+      ],
+      "completeness_pct": 100.0
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#4",
+      "title": "Café Methods",
+      "missing_fields": [],
+      "issues": [
+        "Duplicate title with paper_13_title_normalization.txt#5"
+      ],
+      "completeness_pct": 100.0
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#5",
+      "title": "Cafe Methods",
+      "missing_fields": [],
+      "issues": [
+        "Duplicate title with paper_13_title_normalization.txt#4"
+      ],
+      "completeness_pct": 100.0
+    },
+    {
+      "source_file": "sample_data\\paper_14_doi_forms.txt#0",
+      "title": "DOI Prefix Normalization Sample",
+      "missing_fields": [],
+      "issues": [
+        "Duplicate title with paper_14_doi_forms.txt#1",
+        "Duplicate title with paper_14_doi_forms.txt#2",
+        "Duplicate title with paper_14_doi_forms.txt#3",
+        "Duplicate DOI with paper_14_doi_forms.txt#1",
+        "Duplicate DOI with paper_14_doi_forms.txt#2",
+        "Duplicate DOI with paper_14_doi_forms.txt#3"
+      ],
+      "completeness_pct": 100.0
+    },
+    {
+      "source_file": "sample_data\\paper_14_doi_forms.txt#1",
+      "title": "DOI Prefix Normalization Sample",
+      "missing_fields": [],
+      "issues": [
+        "Duplicate title with paper_14_doi_forms.txt#0",
+        "Duplicate title with paper_14_doi_forms.txt#2",
+        "Duplicate title with paper_14_doi_forms.txt#3",
+        "Duplicate DOI with paper_14_doi_forms.txt#0",
+        "Duplicate DOI with paper_14_doi_forms.txt#2",
+        "Duplicate DOI with paper_14_doi_forms.txt#3"
+      ],
+      "completeness_pct": 100.0
+    },
+    {
+      "source_file": "sample_data\\paper_14_doi_forms.txt#2",
+      "title": "DOI Prefix Normalization Sample",
+      "missing_fields": [],
+      "issues": [
+        "Duplicate title with paper_14_doi_forms.txt#0",
+        "Duplicate title with paper_14_doi_forms.txt#1",
+        "Duplicate title with paper_14_doi_forms.txt#3",
+        "Duplicate DOI with paper_14_doi_forms.txt#0",
+        "Duplicate DOI with paper_14_doi_forms.txt#1",
+        "Duplicate DOI with paper_14_doi_forms.txt#3"
+      ],
+      "completeness_pct": 100.0
+    },
+    {
+      "source_file": "sample_data\\paper_14_doi_forms.txt#3",
+      "title": "DOI Prefix Normalization Sample",
+      "missing_fields": [],
+      "issues": [
+        "Duplicate title with paper_14_doi_forms.txt#0",
+        "Duplicate title with paper_14_doi_forms.txt#1",
+        "Duplicate title with paper_14_doi_forms.txt#2",
+        "Duplicate DOI with paper_14_doi_forms.txt#0",
+        "Duplicate DOI with paper_14_doi_forms.txt#1",
+        "Duplicate DOI with paper_14_doi_forms.txt#2"
+      ],
+      "completeness_pct": 100.0
     }
   ],
   "duplicates": {
@@ -451,14 +1371,52 @@
         "key": "deep learning for nlp",
         "files": [
           "sample_data\\paper_06_dup_title_a.html",
-          "sample_data\\paper_07_dup_title_b.txt"
+          "sample_data\\paper_07_dup_title_b.txt",
+          "sample_data\\paper_13_title_normalization.txt#0",
+          "sample_data\\paper_13_title_normalization.txt#1",
+          "sample_data\\paper_13_title_normalization.txt#2",
+          "sample_data\\paper_13_title_normalization.txt#3"
         ],
         "raw_titles": [
           "Deep Learning for NLP",
-          "DEEP LEARNING FOR NLP!"
+          "DEEP LEARNING FOR NLP!",
+          "Deep Learning for NLP",
+          "DEEP LEARNING FOR NLP!",
+          "deep learning, for NLP",
+          "The Deep-Learning for NLP"
         ],
         "conflict": true,
-        "note": "Same title but different DOIs: ['10.1145/1390156.1390177', '10.9999/different.doi.456']"
+        "note": "Same title but different DOIs: ['10.1145/1390156.1390177', '10.2000/nlp.001', '10.2000/nlp.002', '10.2000/nlp.003', '10.2000/nlp.004', '10.9999/different.doi.456']"
+      },
+      {
+        "key": "cafe methods",
+        "files": [
+          "sample_data\\paper_13_title_normalization.txt#4",
+          "sample_data\\paper_13_title_normalization.txt#5"
+        ],
+        "raw_titles": [
+          "Café Methods",
+          "Cafe Methods"
+        ],
+        "conflict": true,
+        "note": "Same title but different DOIs: ['10.2000/cafe.001', '10.2000/cafe.002']"
+      },
+      {
+        "key": "doi prefix normalization sample",
+        "files": [
+          "sample_data\\paper_14_doi_forms.txt#0",
+          "sample_data\\paper_14_doi_forms.txt#1",
+          "sample_data\\paper_14_doi_forms.txt#2",
+          "sample_data\\paper_14_doi_forms.txt#3"
+        ],
+        "raw_titles": [
+          "DOI Prefix Normalization Sample",
+          "DOI Prefix Normalization Sample",
+          "DOI Prefix Normalization Sample",
+          "DOI Prefix Normalization Sample"
+        ],
+        "conflict": false,
+        "note": ""
       }
     ],
     "by_doi": [
@@ -474,6 +1432,23 @@
         ],
         "conflict": true,
         "note": "Same DOI but different titles: ['generative adversarial nets original paper', 'generative adversarial networks a survey']"
+      },
+      {
+        "key": "10.2000/doi.forms.123",
+        "files": [
+          "sample_data\\paper_14_doi_forms.txt#0",
+          "sample_data\\paper_14_doi_forms.txt#1",
+          "sample_data\\paper_14_doi_forms.txt#2",
+          "sample_data\\paper_14_doi_forms.txt#3"
+        ],
+        "raw_titles": [
+          "DOI Prefix Normalization Sample",
+          "DOI Prefix Normalization Sample",
+          "DOI Prefix Normalization Sample",
+          "DOI Prefix Normalization Sample"
+        ],
+        "conflict": false,
+        "note": ""
       }
     ]
   },
@@ -488,6 +1463,8 @@
       ],
       "year": "2017",
       "doi": "10.48550/arxiv.1706.03762",
+      "raw_doi": "10.48550/arXiv.1706.03762",
+      "normalized_title": "attention is all you need",
       "keywords": [
         "transformer",
         "attention mechanism",
@@ -511,6 +1488,8 @@
       ],
       "year": "2022/03/29",
       "doi": "10.48550/arxiv.2203.15556",
+      "raw_doi": "10.48550/arXiv.2203.15556",
+      "normalized_title": "scaling language models methods analysis and insights",
       "keywords": [
         "large language models",
         "scaling laws",
@@ -532,6 +1511,8 @@
       ],
       "year": "2019",
       "doi": "10.18653/v1/n19-1423",
+      "raw_doi": "10.18653/v1/N19-1423",
+      "normalized_title": "bert pre training of deep bidirectional transformers for language understanding",
       "keywords": [
         "BERT",
         "pre-training",
@@ -555,6 +1536,8 @@
       ],
       "year": "2014",
       "doi": null,
+      "raw_doi": null,
+      "normalized_title": "dropout a simple way to prevent neural networks from overfitting",
       "keywords": [
         "dropout",
         "regularization",
@@ -576,6 +1559,8 @@
       ],
       "year": "20211",
       "doi": "10.1000/invalid.year.test.001",
+      "raw_doi": "10.1000/invalid.year.test.001",
+      "normalized_title": "early foundations of artificial intelligence",
       "keywords": [
         "AI",
         "foundations",
@@ -597,6 +1582,8 @@
       ],
       "year": "abcd",
       "doi": "10.1000/invalid.year.test.002",
+      "raw_doi": "10.1000/invalid.year.test.002",
+      "normalized_title": "neural networks in historical perspective",
       "keywords": [
         "neural networks",
         "history",
@@ -617,6 +1604,8 @@
       ],
       "year": "1850",
       "doi": "10.1000/invalid.year.test.003",
+      "raw_doi": "10.1000/invalid.year.test.003",
+      "normalized_title": "pre modern computing concepts",
       "keywords": [
         "computing",
         "history",
@@ -624,10 +1613,8 @@
         "analytical engine"
       ],
       "abstract": "An exploration of mechanical computing concepts predating the digital computing era, including the analytical and difference engines.",
-      "completeness_pct": 83.3,
-      "issues": [
-        "Invalid year: '1850'"
-      ]
+      "completeness_pct": 100.0,
+      "issues": []
     },
     {
       "source_file": "sample_data\\paper_06_dup_title_a.html",
@@ -638,6 +1625,8 @@
       ],
       "year": "2008",
       "doi": "10.1145/1390156.1390177",
+      "raw_doi": "10.1145/1390156.1390177",
+      "normalized_title": "deep learning for nlp",
       "keywords": [
         "deep learning",
         "NLP",
@@ -647,7 +1636,11 @@
       "abstract": "A unified architecture for natural language processing tasks using deep learning. The approach uses a convolutional neural network trained on a large unlabeled corpus.",
       "completeness_pct": 100.0,
       "issues": [
-        "Duplicate title with paper_07_dup_title_b.txt"
+        "Duplicate title with paper_07_dup_title_b.txt",
+        "Duplicate title with paper_13_title_normalization.txt#0",
+        "Duplicate title with paper_13_title_normalization.txt#1",
+        "Duplicate title with paper_13_title_normalization.txt#2",
+        "Duplicate title with paper_13_title_normalization.txt#3"
       ]
     },
     {
@@ -659,6 +1652,8 @@
       ],
       "year": "2008",
       "doi": "10.9999/different.doi.456",
+      "raw_doi": "10.9999/different.doi.456",
+      "normalized_title": "deep learning for nlp",
       "keywords": [
         "deep learning",
         "NLP",
@@ -667,7 +1662,11 @@
       "abstract": "This record intentionally duplicates the title of paper_06 with different capitalisation and punctuation to test title normalisation logic. The DOI is intentionally different to trigger a conflict flag.",
       "completeness_pct": 100.0,
       "issues": [
-        "Duplicate title with paper_06_dup_title_a.html"
+        "Duplicate title with paper_06_dup_title_a.html",
+        "Duplicate title with paper_13_title_normalization.txt#0",
+        "Duplicate title with paper_13_title_normalization.txt#1",
+        "Duplicate title with paper_13_title_normalization.txt#2",
+        "Duplicate title with paper_13_title_normalization.txt#3"
       ]
     },
     {
@@ -680,6 +1679,8 @@
       ],
       "year": "2014",
       "doi": "10.1000/abc.123",
+      "raw_doi": "https://doi.org/10.1000/ABC.123",
+      "normalized_title": "generative adversarial networks a survey",
       "keywords": [
         "GAN",
         "generative models",
@@ -704,6 +1705,8 @@
       ],
       "year": "2014",
       "doi": "10.1000/abc.123",
+      "raw_doi": "doi:10.1000/ABC.123",
+      "normalized_title": "generative adversarial nets original paper",
       "keywords": [
         "GAN",
         "generative adversarial network",
@@ -724,6 +1727,8 @@
       ],
       "year": "2015",
       "doi": "10.1038/nature14539",
+      "raw_doi": "10.1038/nature14539",
+      "normalized_title": "reseaux de neurones apprentissage profond",
       "keywords": [
         "deep learning",
         "neural networks",
@@ -744,6 +1749,8 @@
       ],
       "year": "2012",
       "doi": "10.1145/3065386",
+      "raw_doi": "10.1145/3065386",
+      "normalized_title": "convolutional neural networks for image recognition",
       "keywords": [],
       "abstract": null,
       "completeness_pct": 66.7,
@@ -758,6 +1765,8 @@
       "authors": [],
       "year": null,
       "doi": null,
+      "raw_doi": null,
+      "normalized_title": "",
       "keywords": [],
       "abstract": null,
       "completeness_pct": 0.0,
@@ -769,6 +1778,272 @@
         "No keywords",
         "Missing abstract"
       ]
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#0",
+      "title": "Deep Learning for NLP",
+      "authors": [
+        "A. Kumar"
+      ],
+      "year": "2020",
+      "doi": "10.2000/nlp.001",
+      "raw_doi": "10.2000/nlp.001",
+      "normalized_title": "deep learning for nlp",
+      "keywords": [
+        "normalization"
+      ],
+      "abstract": "Title normalization sample.",
+      "completeness_pct": 100.0,
+      "issues": [
+        "Duplicate title with paper_06_dup_title_a.html",
+        "Duplicate title with paper_07_dup_title_b.txt",
+        "Duplicate title with paper_13_title_normalization.txt#1",
+        "Duplicate title with paper_13_title_normalization.txt#2",
+        "Duplicate title with paper_13_title_normalization.txt#3"
+      ]
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#1",
+      "title": "DEEP LEARNING FOR NLP!",
+      "authors": [
+        "Kumar, A."
+      ],
+      "year": "2020",
+      "doi": "10.2000/nlp.002",
+      "raw_doi": "10.2000/nlp.002",
+      "normalized_title": "deep learning for nlp",
+      "keywords": [
+        "normalization"
+      ],
+      "abstract": "Case and punctuation variant.",
+      "completeness_pct": 100.0,
+      "issues": [
+        "Duplicate title with paper_06_dup_title_a.html",
+        "Duplicate title with paper_07_dup_title_b.txt",
+        "Duplicate title with paper_13_title_normalization.txt#0",
+        "Duplicate title with paper_13_title_normalization.txt#2",
+        "Duplicate title with paper_13_title_normalization.txt#3"
+      ]
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#2",
+      "title": "deep learning, for NLP",
+      "authors": [
+        "a kumar"
+      ],
+      "year": "2020",
+      "doi": "10.2000/nlp.003",
+      "raw_doi": "10.2000/nlp.003",
+      "normalized_title": "deep learning for nlp",
+      "keywords": [
+        "normalization"
+      ],
+      "abstract": "Whitespace and punctuation variant.",
+      "completeness_pct": 100.0,
+      "issues": [
+        "Duplicate title with paper_06_dup_title_a.html",
+        "Duplicate title with paper_07_dup_title_b.txt",
+        "Duplicate title with paper_13_title_normalization.txt#0",
+        "Duplicate title with paper_13_title_normalization.txt#1",
+        "Duplicate title with paper_13_title_normalization.txt#3"
+      ]
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#3",
+      "title": "The Deep-Learning for NLP",
+      "authors": [
+        "A. Kumar"
+      ],
+      "year": "2020",
+      "doi": "10.2000/nlp.004",
+      "raw_doi": "10.2000/nlp.004",
+      "normalized_title": "deep learning for nlp",
+      "keywords": [
+        "normalization"
+      ],
+      "abstract": "Leading article and hyphen variant.",
+      "completeness_pct": 100.0,
+      "issues": [
+        "Duplicate title with paper_06_dup_title_a.html",
+        "Duplicate title with paper_07_dup_title_b.txt",
+        "Duplicate title with paper_13_title_normalization.txt#0",
+        "Duplicate title with paper_13_title_normalization.txt#1",
+        "Duplicate title with paper_13_title_normalization.txt#2"
+      ]
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#4",
+      "title": "Café Methods",
+      "authors": [
+        "Kumar, A."
+      ],
+      "year": "2021",
+      "doi": "10.2000/cafe.001",
+      "raw_doi": "10.2000/cafe.001",
+      "normalized_title": "cafe methods",
+      "keywords": [
+        "normalization"
+      ],
+      "abstract": "Accent variant.",
+      "completeness_pct": 100.0,
+      "issues": [
+        "Duplicate title with paper_13_title_normalization.txt#5"
+      ]
+    },
+    {
+      "source_file": "sample_data\\paper_13_title_normalization.txt#5",
+      "title": "Cafe Methods",
+      "authors": [
+        "a kumar"
+      ],
+      "year": "2021",
+      "doi": "10.2000/cafe.002",
+      "raw_doi": "10.2000/cafe.002",
+      "normalized_title": "cafe methods",
+      "keywords": [
+        "normalization"
+      ],
+      "abstract": "Accent-free variant.",
+      "completeness_pct": 100.0,
+      "issues": [
+        "Duplicate title with paper_13_title_normalization.txt#4"
+      ]
+    },
+    {
+      "source_file": "sample_data\\paper_14_doi_forms.txt#0",
+      "title": "DOI Prefix Normalization Sample",
+      "authors": [
+        "A. Kumar"
+      ],
+      "year": "2022",
+      "doi": "10.2000/doi.forms.123",
+      "raw_doi": "https://doi.org/10.2000/DOI.FORMS.123",
+      "normalized_title": "doi prefix normalization sample",
+      "keywords": [
+        "DOI",
+        "normalization"
+      ],
+      "abstract": "HTTPS DOI URL form.",
+      "completeness_pct": 100.0,
+      "issues": [
+        "Duplicate title with paper_14_doi_forms.txt#1",
+        "Duplicate title with paper_14_doi_forms.txt#2",
+        "Duplicate title with paper_14_doi_forms.txt#3",
+        "Duplicate DOI with paper_14_doi_forms.txt#1",
+        "Duplicate DOI with paper_14_doi_forms.txt#2",
+        "Duplicate DOI with paper_14_doi_forms.txt#3"
+      ]
+    },
+    {
+      "source_file": "sample_data\\paper_14_doi_forms.txt#1",
+      "title": "DOI Prefix Normalization Sample",
+      "authors": [
+        "Kumar, A."
+      ],
+      "year": "2022",
+      "doi": "10.2000/doi.forms.123",
+      "raw_doi": "doi:10.2000/doi.forms.123",
+      "normalized_title": "doi prefix normalization sample",
+      "keywords": [
+        "DOI",
+        "normalization"
+      ],
+      "abstract": "doi colon form.",
+      "completeness_pct": 100.0,
+      "issues": [
+        "Duplicate title with paper_14_doi_forms.txt#0",
+        "Duplicate title with paper_14_doi_forms.txt#2",
+        "Duplicate title with paper_14_doi_forms.txt#3",
+        "Duplicate DOI with paper_14_doi_forms.txt#0",
+        "Duplicate DOI with paper_14_doi_forms.txt#2",
+        "Duplicate DOI with paper_14_doi_forms.txt#3"
+      ]
+    },
+    {
+      "source_file": "sample_data\\paper_14_doi_forms.txt#2",
+      "title": "DOI Prefix Normalization Sample",
+      "authors": [
+        "a kumar"
+      ],
+      "year": "2022",
+      "doi": "10.2000/doi.forms.123",
+      "raw_doi": "DOI: 10.2000/DOI.FORMS.123.",
+      "normalized_title": "doi prefix normalization sample",
+      "keywords": [
+        "DOI",
+        "normalization"
+      ],
+      "abstract": "Uppercase DOI prefix and trailing punctuation.",
+      "completeness_pct": 100.0,
+      "issues": [
+        "Duplicate title with paper_14_doi_forms.txt#0",
+        "Duplicate title with paper_14_doi_forms.txt#1",
+        "Duplicate title with paper_14_doi_forms.txt#3",
+        "Duplicate DOI with paper_14_doi_forms.txt#0",
+        "Duplicate DOI with paper_14_doi_forms.txt#1",
+        "Duplicate DOI with paper_14_doi_forms.txt#3"
+      ]
+    },
+    {
+      "source_file": "sample_data\\paper_14_doi_forms.txt#3",
+      "title": "DOI Prefix Normalization Sample",
+      "authors": [
+        "A. Kumar"
+      ],
+      "year": "2022",
+      "doi": "10.2000/doi.forms.123",
+      "raw_doi": "http://dx.doi.org/10.2000/doi.forms.123",
+      "normalized_title": "doi prefix normalization sample",
+      "keywords": [
+        "DOI",
+        "normalization"
+      ],
+      "abstract": "HTTP dx DOI URL form.",
+      "completeness_pct": 100.0,
+      "issues": [
+        "Duplicate title with paper_14_doi_forms.txt#0",
+        "Duplicate title with paper_14_doi_forms.txt#1",
+        "Duplicate title with paper_14_doi_forms.txt#2",
+        "Duplicate DOI with paper_14_doi_forms.txt#0",
+        "Duplicate DOI with paper_14_doi_forms.txt#1",
+        "Duplicate DOI with paper_14_doi_forms.txt#2"
+      ]
+    },
+    {
+      "source_file": "sample_data\\paper_15_custom_year_range.txt#0",
+      "title": "Historical Computing",
+      "authors": [
+        "Babbage, Charles"
+      ],
+      "year": "1850",
+      "doi": "10.2000/history.1850",
+      "raw_doi": "10.2000/history.1850",
+      "normalized_title": "historical computing",
+      "keywords": [
+        "history",
+        "computing"
+      ],
+      "abstract": "An older publication accepted only with a widened year range.",
+      "completeness_pct": 100.0,
+      "issues": []
+    },
+    {
+      "source_file": "sample_data\\paper_15_custom_year_range.txt#1",
+      "title": "Future Publication Sample",
+      "authors": [
+        "Kumar, A."
+      ],
+      "year": "2030",
+      "doi": "10.2000/future.2030",
+      "raw_doi": "10.2000/future.2030",
+      "normalized_title": "future publication sample",
+      "keywords": [
+        "future",
+        "sample"
+      ],
+      "abstract": "A future publication accepted only with a widened year range.",
+      "completeness_pct": 100.0,
+      "issues": []
     }
   ]
 }

@@ -19,7 +19,9 @@ class PaperRecord:
         title:       Extracted paper title, or ``None`` if not found.
         authors:     List of author names (may be empty).
         year:        Raw year string as found in the source; may be invalid.
-        doi:         Digital Object Identifier string, or ``None``.
+        doi:         Normalised Digital Object Identifier, or ``None``.
+        raw_doi:     Original DOI text as found in the source.
+        normalized_title: Cached title key used for duplicate comparison.
         keywords:    List of keyword strings (de-duplicated by the parser).
         abstract:    Full abstract text, or ``None`` if absent.
         issues:      Validation / duplicate issues accumulated during processing.
@@ -33,3 +35,5 @@ class PaperRecord:
     keywords: list[str]
     abstract: str | None
     issues: list[str] = field(default_factory=list)
+    normalized_title: str = ""
+    raw_doi: str | None = None

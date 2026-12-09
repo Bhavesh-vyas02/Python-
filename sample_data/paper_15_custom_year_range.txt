@@ -1,0 +1,15 @@
+Title: Historical Computing
+Author(s): Babbage, Charles
+Year: 1850
+DOI: 10.2000/history.1850
+Keywords: history, computing
+Abstract: An older publication accepted only with a widened year range.
+
+====
+
+Title: Future Publication Sample
+Author(s): Kumar, A.
+Year: 2030
+DOI: 10.2000/future.2030
+Keywords: future, sample
+Abstract: A future publication accepted only with a widened year range.

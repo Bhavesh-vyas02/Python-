@@ -1,0 +1,33 @@
+Title: DOI Prefix Normalization Sample
+Author(s): A. Kumar; A. Kumar
+Year: 2022
+DOI: https://doi.org/10.2000/DOI.FORMS.123
+Keywords: DOI, normalization
+Abstract: HTTPS DOI URL form.
+
+====
+
+Title: DOI Prefix Normalization Sample
+Author(s): Kumar, A.
+Year: 2022
+DOI: doi:10.2000/doi.forms.123
+Keywords: DOI, normalization
+Abstract: doi colon form.
+
+====
+
+Title: DOI Prefix Normalization Sample
+Author(s): a kumar
+Year: 2022
+DOI: DOI: 10.2000/DOI.FORMS.123.
+Keywords: DOI, normalization
+Abstract: Uppercase DOI prefix and trailing punctuation.
+
+====
+
+Title: DOI Prefix Normalization Sample
+Author(s): A. Kumar
+Year: 2022
+DOI: http://dx.doi.org/10.2000/doi.forms.123
+Keywords: DOI, normalization
+Abstract: HTTP dx DOI URL form.

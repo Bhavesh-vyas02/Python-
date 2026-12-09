@@ -15,40 +15,37 @@ Issue strings are appended to the affected records in-place.
 
 from __future__ import annotations
 
+import html
 import re
-import string
+import unicodedata
 from collections import defaultdict
 
 from .models import PaperRecord
+from .validators import normalize_doi
 
 # ---------------------------------------------------------------------------
 # Normalisation helpers
 # ---------------------------------------------------------------------------
 
 # Articles to strip from the start of a title.
-_LEADING_ARTICLES = re.compile(r"^(the|a|an)\s+", re.IGNORECASE)
-
-# Any punctuation character.
-_PUNCT = re.compile(r"[^\w\s]")  # keep word chars and whitespace
-
-# Multiple spaces → single space.
+_LEADING_ARTICLES = re.compile(r"^(the|a|an)\s+")
 _MULTI_SPACE = re.compile(r"\s+")
 
 
-def normalize_title(title: str | None) -> str | None:
+def normalize_title(title: str | None) -> str:
     """Return a canonical form of *title* for duplicate comparison.
 
     Steps:
-    1. Lowercase.
-    2. Strip all punctuation.
-    3. Collapse whitespace.
-    4. Drop leading articles (``the``, ``a``, ``an``).
+    1. NFKD-normalise and remove combining accent marks.
+    2. Casefold, then unescape HTML entities.
+    3. Replace Unicode punctuation and symbols with spaces.
+    4. Collapse whitespace, trim, and drop leading articles.
 
     Args:
         title: Raw title string.
 
     Returns:
-        Normalised string, or ``None`` if *title* is falsy.
+        Normalised string, or ``""`` if *title* is missing or empty.
 
     Examples:
         >>> normalize_title("Deep Learning for NLP!")
@@ -58,17 +55,30 @@ def normalize_title(title: str | None) -> str | None:
         >>> normalize_title("The  Art  of War")
         'art of war'
     """
-    if not title:
-        return None
-    t = title.lower()
-    t = _PUNCT.sub("", t)
+    if not title or not title.strip():
+        return ""
+
+    decomposed = unicodedata.normalize("NFKD", title)
+    without_accents = "".join(
+        char for char in decomposed
+        if not unicodedata.category(char).startswith("M")
+    )
+    t = html.unescape(without_accents.casefold())
+    t = unicodedata.normalize("NFKD", t)
+    t = "".join(
+        char for char in t
+        if not unicodedata.category(char).startswith("M")
+    )
+    t = "".join(
+        " " if unicodedata.category(char)[0] in {"P", "S"} else char
+        for char in t
+    )
     t = _MULTI_SPACE.sub(" ", t).strip()
     t = _LEADING_ARTICLES.sub("", t).strip()
-    return t or None
-
+    return t
 
 def _normalize_doi(doi: str | None) -> str | None:
-    """Lowercase-normalise a DOI for comparison.
+    """Return a DOI's canonical form for comparison.
 
     Args:
         doi: DOI string (may already be normalised by validators).
@@ -76,7 +86,7 @@ def _normalize_doi(doi: str | None) -> str | None:
     Returns:
         Lowercase DOI, or ``None``.
     """
-    return doi.lower().strip() if doi else None
+    return normalize_doi(doi)
 
 
 # ---------------------------------------------------------------------------
@@ -112,7 +122,10 @@ def find_duplicates(records: list[PaperRecord]) -> dict[str, list[DuplicateGroup
     by_doi: dict[str, list[PaperRecord]] = defaultdict(list)
 
     for record in records:
-        norm_t = normalize_title(record.title)
+        norm_t = record.normalized_title
+        if not norm_t and record.title:
+            norm_t = normalize_title(record.title)
+            record.normalized_title = norm_t
         if norm_t:
             by_title[norm_t].append(record)
 
@@ -162,7 +175,10 @@ def find_duplicates(records: list[PaperRecord]) -> dict[str, list[DuplicateGroup
         raw_titles = [r.title or "" for r in group]
 
         # Conflict: same DOI with different non-None titles.
-        norm_titles = {normalize_title(r.title) for r in group if r.title}
+        norm_titles = {
+            r.normalized_title or normalize_title(r.title)
+            for r in group if r.title
+        }
         conflict = len(norm_titles) > 1
         note = (
             f"Same DOI but different titles: {sorted(norm_titles)}"

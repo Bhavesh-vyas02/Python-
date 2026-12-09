@@ -19,11 +19,16 @@ import csv
 import json
 import logging
 import os
-from collections import defaultdict
+import re
+import sys
+import unicodedata
+from collections import Counter, defaultdict
 from typing import Any
 
+from .config import Config
+from .duplicates import normalize_title
 from .models import PaperRecord
-from .validators import extract_year, is_valid_year
+from .validators import extract_year, is_valid_year, normalize_doi
 
 logger = logging.getLogger(__name__)
 
@@ -37,11 +42,12 @@ _TOTAL_FIELDS = 6
 # ---------------------------------------------------------------------------
 
 
-def _field_score(record: PaperRecord) -> int:
+def _field_score(record: PaperRecord, config: Config | None = None) -> int:
     """Count how many of the 6 core fields are present and non-empty.
 
     Args:
         record: A validated :class:`~extractor.models.PaperRecord`.
+        config: Year-range settings used to validate the publication year.
 
     Returns:
         Integer in ``[0, 6]``.
@@ -49,10 +55,10 @@ def _field_score(record: PaperRecord) -> int:
     score = 0
     if record.title and record.title.strip():
         score += 1
-    if record.authors:
+    if any(author.strip() for author in record.authors):
         score += 1
     year = extract_year(record.year)
-    if year and is_valid_year(year):
+    if year and is_valid_year(year, config=config):
         score += 1
     if record.doi:
         score += 1
@@ -63,28 +69,76 @@ def _field_score(record: PaperRecord) -> int:
     return score
 
 
-def _completeness_pct(record: PaperRecord) -> float:
+def _completeness_pct(record: PaperRecord, config: Config | None = None) -> float:
     """Return completeness as a percentage (0–100).
 
     Args:
         record: A validated :class:`~extractor.models.PaperRecord`.
+        config: Year-range settings used to validate the publication year.
 
     Returns:
         Float percentage rounded to one decimal place.
     """
-    return round(_field_score(record) / _TOTAL_FIELDS * 100, 1)
+    return round(_field_score(record, config) / _TOTAL_FIELDS * 100, 1)
 
 
 def _norm_author(author: str) -> str:
-    """Lowercase and strip whitespace from an author name.
+    """Canonicalize author spelling for grouping, including surname-first forms.
 
     Args:
         author: Raw author name string.
 
     Returns:
-        Normalised string.
+        Accent-free, casefolded author key.
     """
-    return author.strip().lower()
+    decomposed = unicodedata.normalize("NFKD", author)
+    plain = "".join(
+        char for char in decomposed
+        if not unicodedata.category(char).startswith("M")
+    )
+    plain = re.sub(r"\s+", " ", plain).strip().casefold()
+    if "," in plain:
+        parts = [part.strip().rstrip(".") for part in plain.split(",", 1)]
+        if all(parts):
+            plain = f"{parts[1]} {parts[0]}"
+    tokens = [token.rstrip(".") for token in plain.split()]
+    return " ".join(token for token in tokens if token)
+
+
+def _publication_clusters(records: list[PaperRecord]) -> list[list[int]]:
+    """Return connected groups of records sharing a normalized title or DOI."""
+    parents = list(range(len(records)))
+
+    def find(index: int) -> int:
+        """Return the representative index for one record cluster."""
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+
+    def union(first: int, second: int) -> None:
+        """Merge two records into one duplicate-publication cluster."""
+        first_root = find(first)
+        second_root = find(second)
+        if first_root != second_root:
+            parents[second_root] = first_root
+
+    seen_titles: dict[str, int] = {}
+    seen_dois: dict[str, int] = {}
+    for index, record in enumerate(records):
+        title_key = record.normalized_title or normalize_title(record.title)
+        doi_key = normalize_doi(record.doi or record.raw_doi)
+        for key, seen in ((title_key, seen_titles), (doi_key, seen_dois)):
+            if key:
+                if key in seen:
+                    union(index, seen[key])
+                else:
+                    seen[key] = index
+
+    groups: dict[int, list[int]] = defaultdict(list)
+    for index in range(len(records)):
+        groups[find(index)].append(index)
+    return list(groups.values())
 
 
 # ---------------------------------------------------------------------------
@@ -92,52 +146,120 @@ def _norm_author(author: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def author_summary(records: list[PaperRecord]) -> dict[str, dict]:
-    """Build a per-author summary across all records.
+def author_summary(
+    records: list[PaperRecord],
+    config: Config | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Build author publication counts, merging spelling and duplicate variants.
 
     Each author entry contains:
-    * ``"paper_count"`` – integer.
-    * ``"years"``       – sorted list of valid year strings.
-    * ``"titles"``      – list of raw title strings.
+    * ``"publication_count"`` and its compatibility alias ``"paper_count"``.
+    * ``"years"``, ``"titles"``, ``"source_files"``, and ``"merged_names"``.
+    * ``"duplicate_records"`` – duplicate source records collapsed for the author.
 
     Multi-author papers count toward **each** author.
 
     Args:
         records: Processed and validated records.
+        config: Year-range settings for publication-year reporting.
 
     Returns:
-        ``{normalised_author_name: {"paper_count": int, "years": [...], "titles": [...]}}``.
+        Entries keyed by canonical author name, sorted by count then display name.
     """
-    summary: dict[str, dict] = {}
+    display_counts: dict[str, Counter[str]] = defaultdict(Counter)
+    clusters = _publication_clusters(records)
+    accumulated: dict[str, dict[str, Any]] = {}
 
     for record in records:
-        year = extract_year(record.year)
-        valid_year = year if (year and is_valid_year(year)) else None
-        title = record.title or "(untitled)"
-
+        record_display_names: dict[str, set[str]] = defaultdict(set)
         for author in record.authors:
-            key = _norm_author(author)
-            if key not in summary:
-                summary[key] = {
-                    "display_name": author.strip(),
-                    "paper_count": 0,
-                    "years": [],
-                    "titles": [],
-                }
-            entry = summary[key]
-            entry["paper_count"] += 1
-            entry["titles"].append(title)
-            if valid_year and valid_year not in entry["years"]:
-                entry["years"].append(valid_year)
+            display = re.sub(r"\s+", " ", author).strip()
+            key = _norm_author(display)
+            if display and key:
+                record_display_names[key].add(display)
+        for key, spellings in record_display_names.items():
+            for spelling in spellings:
+                display_counts[key][spelling] += 1
 
-    # Sort years for each author.
-    for entry in summary.values():
-        entry["years"].sort()
+    for cluster in clusters:
+        authors_in_cluster: dict[str, list[int]] = defaultdict(list)
+        for index in cluster:
+            record_keys = {
+                _norm_author(author)
+                for author in records[index].authors
+                if author.strip() and _norm_author(author)
+            }
+            for key in record_keys:
+                authors_in_cluster[key].append(index)
+
+        for key, author_record_indexes in authors_in_cluster.items():
+            entry = accumulated.setdefault(
+                key,
+                {
+                    "publication_count": 0,
+                    "paper_count": 0,
+                    "years": set(),
+                    "titles": [],
+                    "source_files": [],
+                    "duplicate_records": 0,
+                },
+            )
+            entry["publication_count"] += 1
+            entry["paper_count"] += 1
+            entry["duplicate_records"] += max(0, len(author_record_indexes) - 1)
+            for index in author_record_indexes:
+                record = records[index]
+                year = extract_year(record.year)
+                if year and is_valid_year(year, config=config):
+                    entry["years"].add(year)
+                title = record.title or "(untitled)"
+                if title not in entry["titles"]:
+                    entry["titles"].append(title)
+                if record.source_file not in entry["source_files"]:
+                    entry["source_files"].append(record.source_file)
+
+    display_names = {
+        key: sorted(
+            spellings,
+            key=lambda name: (-spellings[name], name.casefold(), name),
+        )[0]
+        for key, spellings in display_counts.items()
+        if key in accumulated and spellings
+    }
+    ordered_keys = sorted(
+        accumulated,
+        key=lambda key: (
+            -accumulated[key]["publication_count"],
+            display_names.get(key, key).casefold(),
+        ),
+    )
+
+    summary: dict[str, dict[str, Any]] = {}
+    for key in ordered_keys:
+        entry = accumulated[key]
+        display_name = display_names.get(key, key)
+        variants = sorted(
+            name for name in display_counts[key]
+            if name != display_name
+        )
+        summary[key] = {
+            "display_name": display_name,
+            "publication_count": entry["publication_count"],
+            "paper_count": entry["paper_count"],
+            "years": sorted(entry["years"]),
+            "titles": entry["titles"],
+            "source_files": entry["source_files"],
+            "merged_names": variants,
+            "duplicate_records": entry["duplicate_records"],
+        }
 
     return summary
 
 
-def year_summary(records: list[PaperRecord]) -> dict[str, int]:
+def year_summary(
+    records: list[PaperRecord],
+    config: Config | None = None,
+) -> dict[str, int]:
     """Count records per valid publication year (ascending), plus unknowns.
 
     Args:
@@ -152,7 +274,7 @@ def year_summary(records: list[PaperRecord]) -> dict[str, int]:
 
     for record in records:
         year = extract_year(record.year)
-        if year and is_valid_year(year):
+        if year and is_valid_year(year, config=config):
             counts[year] += 1
         else:
             counts["Unknown/Invalid"] += 1
@@ -167,7 +289,10 @@ def year_summary(records: list[PaperRecord]) -> dict[str, int]:
     return sorted_counts
 
 
-def incomplete_report(records: list[PaperRecord]) -> list[dict]:
+def incomplete_report(
+    records: list[PaperRecord],
+    config: Config | None = None,
+) -> list[dict]:
     """Return details for every record that has at least one issue.
 
     Each entry contains:
@@ -194,7 +319,7 @@ def incomplete_report(records: list[PaperRecord]) -> list[dict]:
                 "title": record.title or "(none)",
                 "missing_fields": missing,
                 "issues": list(record.issues),
-                "completeness_pct": _completeness_pct(record),
+                "completeness_pct": _completeness_pct(record, config),
             }
         )
     return result
@@ -209,13 +334,21 @@ _THIN = "-" * 70
 
 
 def _header(text: str) -> str:
+    """Return a consistently delimited console section heading."""
     return f"\n{_SEP}\n  {text}\n{_SEP}"
+
+
+def _configure_console_output() -> None:
+    """Use UTF-8 for Unicode report labels when stdout supports reconfiguration."""
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
 
 
 def print_console_report(
     records: list[PaperRecord],
     duplicates: dict[str, list],
     out_folder: str | None = None,
+    config: Config | None = None,
 ) -> None:
     """Print a formatted report to stdout.
 
@@ -230,7 +363,9 @@ def print_console_report(
         records:    Processed and validated records.
         duplicates: Output of :func:`~extractor.duplicates.find_duplicates`.
         out_folder: If provided, printed at the top as the output directory.
+        config:     Year-range settings for year and completeness reporting.
     """
+    _configure_console_output()
     total = len(records)
     incomplete = [r for r in records if r.issues]
     complete = total - len(incomplete)
@@ -251,25 +386,43 @@ def print_console_report(
 
     # ------------------------------------------------------------------ #
     print(_header("AUTHOR-WISE BREAKDOWN"))
-    a_summary = author_summary(records)
+    a_summary = author_summary(records, config)
+    print(
+        "  Records with no authors: "
+        f"{sum(not any(a.strip() for a in r.authors) for r in records)}"
+    )
     if not a_summary:
         print("  (no authors found)")
     else:
-        # Sort by paper count descending, then author name.
-        for auth_key in sorted(
-            a_summary, key=lambda k: (-a_summary[k]["paper_count"], k)
-        ):
-            entry = a_summary[auth_key]
+        duplicate_records = len(records) - len(_publication_clusters(records))
+        print(
+            f"  Publication counts are deduplicated "
+            f"(includes {duplicate_records} duplicate records)."
+        )
+        print(f"\n  {'Author':<32} {'Publications':>12}  Years")
+        print(f"  {'-' * 32} {'-' * 12}  {'-' * 20}")
+        for entry in a_summary.values():
             years_str = ", ".join(entry["years"]) or "—"
-            print(f"\n  {entry['display_name']}")
-            print(f"    Papers : {entry['paper_count']}")
-            print(f"    Years  : {years_str}")
-            for t in entry["titles"]:
-                print(f"    • {t}")
+            print(
+                f"  {entry['display_name']:<32} "
+                f"{entry['publication_count']:>12}  {years_str}"
+            )
+            if entry["merged_names"]:
+                print(f"    Merged spellings: {', '.join(entry['merged_names'])}")
+            if entry["duplicate_records"]:
+                print(
+                    f"    Duplicate records collapsed: "
+                    f"{entry['duplicate_records']}"
+                )
+            print(f"    Titles: {' | '.join(entry['titles'])}")
+            print(
+                "    Source files: "
+                + ", ".join(os.path.basename(f) for f in entry["source_files"])
+            )
 
     # ------------------------------------------------------------------ #
     print(_header("YEAR-WISE BREAKDOWN"))
-    y_summary = year_summary(records)
+    y_summary = year_summary(records, config)
     if not y_summary:
         print("  (no year data)")
     else:
@@ -280,7 +433,7 @@ def print_console_report(
 
     # ------------------------------------------------------------------ #
     print(_header("INCOMPLETE RECORDS"))
-    inc_report = incomplete_report(records)
+    inc_report = incomplete_report(records, config)
     if not inc_report:
         print("  All records are complete. ✓")
     else:
@@ -304,6 +457,7 @@ def print_console_report(
         for grp in title_groups:
             print(f"\n    Key   : {grp['key']}")
             print(f"    Files : {', '.join(os.path.basename(f) for f in grp['files'])}")
+            print(f"    Titles: {' | '.join(grp['raw_titles'])}")
             if grp["conflict"]:
                 print(f"    ⚠ CONFLICT: {grp['note']}")
 
@@ -313,8 +467,8 @@ def print_console_report(
         for grp in doi_groups:
             print(f"\n    Key   : {grp['key']}")
             print(f"    Files : {', '.join(os.path.basename(f) for f in grp['files'])}")
-            titles_str = " | ".join(t for t in grp["raw_titles"] if t)
-            print(f"    Titles: {titles_str[:80]}")
+            titles_str = " | ".join(t or "(none)" for t in grp["raw_titles"])
+            print(f"    Titles: {titles_str}")
             if grp["conflict"]:
                 print(f"    ⚠ CONFLICT: {grp['note']}")
 
@@ -329,7 +483,11 @@ def print_console_report(
 # ---------------------------------------------------------------------------
 
 
-def export_csv(records: list[PaperRecord], path: str) -> None:
+def export_csv(
+    records: list[PaperRecord],
+    path: str,
+    config: Config | None = None,
+) -> None:
     """Write all records to a CSV file at *path*.
 
     Columns: source_file, title, authors, year, doi, keywords, abstract,
@@ -340,6 +498,7 @@ def export_csv(records: list[PaperRecord], path: str) -> None:
     Args:
         records: Records to export.
         path:    Destination file path.
+        config:  Year-range settings used for completeness values.
     """
     fieldnames = [
         "source_file",
@@ -347,6 +506,8 @@ def export_csv(records: list[PaperRecord], path: str) -> None:
         "authors",
         "year",
         "doi",
+        "raw_doi",
+        "normalized_title",
         "keywords",
         "abstract",
         "completeness_pct",
@@ -366,9 +527,11 @@ def export_csv(records: list[PaperRecord], path: str) -> None:
                     "authors": " | ".join(r.authors),
                     "year": r.year or "",
                     "doi": r.doi or "",
+                    "raw_doi": r.raw_doi or "",
+                    "normalized_title": r.normalized_title,
                     "keywords": " | ".join(r.keywords),
                     "abstract": (r.abstract or "")[:300],
-                    "completeness_pct": _completeness_pct(r),
+                    "completeness_pct": _completeness_pct(r, config),
                     "issues": " | ".join(r.issues),
                 }
             )
@@ -392,6 +555,7 @@ def export_json(report_dict: dict[str, Any], path: str) -> None:
 def build_report_dict(
     records: list[PaperRecord],
     duplicates: dict[str, list],
+    config: Config | None = None,
 ) -> dict[str, Any]:
     """Build a JSON-serialisable report dictionary.
 
@@ -404,7 +568,12 @@ def build_report_dict(
         ``incomplete``, ``duplicates``, ``records``.
     """
     total = len(records)
-    inc = incomplete_report(records)
+    inc = incomplete_report(records, config)
+    authors = author_summary(records, config)
+    records_without_authors = sum(
+        not any(author.strip() for author in record.authors)
+        for record in records
+    )
 
     return {
         "summary": {
@@ -413,9 +582,12 @@ def build_report_dict(
             "incomplete_records": len(inc),
             "duplicate_title_groups": len(duplicates.get("by_title", [])),
             "duplicate_doi_groups": len(duplicates.get("by_doi", [])),
+            "records_without_authors": records_without_authors,
         },
-        "authors": author_summary(records),
-        "years": year_summary(records),
+        "authors": authors,
+        "author_counts": list(authors.values()),
+        "records_without_authors": records_without_authors,
+        "years": year_summary(records, config),
         "incomplete": inc,
         "duplicates": duplicates,
         "records": [
@@ -425,11 +597,53 @@ def build_report_dict(
                 "authors": r.authors,
                 "year": r.year,
                 "doi": r.doi,
+                "raw_doi": r.raw_doi,
+                "normalized_title": r.normalized_title,
                 "keywords": r.keywords,
                 "abstract": r.abstract,
-                "completeness_pct": _completeness_pct(r),
+                "completeness_pct": _completeness_pct(r, config),
                 "issues": r.issues,
             }
             for r in records
         ],
     }
+
+
+def export_author_counts_csv(
+    records: list[PaperRecord],
+    path: str,
+    config: Config | None = None,
+) -> None:
+    """Write deduplicated per-author publication counts to a CSV file.
+
+    Args:
+        records: Processed records to summarize.
+        path: Destination CSV path.
+        config: Year-range settings for publication-year reporting.
+    """
+    fieldnames = [
+        "author",
+        "publication_count",
+        "years",
+        "titles",
+        "source_files",
+        "merged_names",
+        "duplicate_records",
+    ]
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fieldnames)
+        writer.writeheader()
+        for entry in author_summary(records, config).values():
+            writer.writerow(
+                {
+                    "author": entry["display_name"],
+                    "publication_count": entry["publication_count"],
+                    "years": " | ".join(entry["years"]),
+                    "titles": " | ".join(entry["titles"]),
+                    "source_files": " | ".join(entry["source_files"]),
+                    "merged_names": " | ".join(entry["merged_names"]),
+                    "duplicate_records": entry["duplicate_records"],
+                }
+            )
+    logger.info("Author publication counts exported to %s", path)

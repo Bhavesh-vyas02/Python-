@@ -24,7 +24,9 @@ import logging
 import re
 from html.parser import HTMLParser
 
+from .duplicates import normalize_title
 from .models import PaperRecord
+from .validators import find_doi
 
 logger = logging.getLogger(__name__)
 
@@ -363,9 +365,11 @@ def _parse_html(filename: str, content: str) -> PaperRecord:
         title=title,
         authors=authors,
         year=year,
-        doi=doi_raw,
+        doi=find_doi(doi_raw),
         keywords=keywords,
         abstract=abstract,
+        normalized_title=normalize_title(title),
+        raw_doi=doi_raw,
     )
 
 
@@ -451,9 +455,11 @@ def _parse_text(filename: str, content: str) -> PaperRecord:
         title=title,
         authors=authors,
         year=year_raw,
-        doi=doi_raw,
+        doi=find_doi(doi_raw),
         keywords=keywords,
         abstract=abstract,
+        normalized_title=normalize_title(title),
+        raw_doi=doi_raw,
     )
 
 

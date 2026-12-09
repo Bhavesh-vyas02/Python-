@@ -1,0 +1,33 @@
+author,publication_count,years,titles,source_files,merged_names,duplicate_records
+A. Kumar,4,2020 | 2021 | 2022 | 2030,"Deep Learning for NLP | DEEP LEARNING FOR NLP! | deep learning, for NLP | The Deep-Learning for NLP | Café Methods | Cafe Methods | DOI Prefix Normalization Sample | Future Publication Sample",sample_data\paper_13_title_normalization.txt#0 | sample_data\paper_13_title_normalization.txt#1 | sample_data\paper_13_title_normalization.txt#2 | sample_data\paper_13_title_normalization.txt#3 | sample_data\paper_13_title_normalization.txt#4 | sample_data\paper_13_title_normalization.txt#5 | sample_data\paper_14_doi_forms.txt#0 | sample_data\paper_14_doi_forms.txt#1 | sample_data\paper_14_doi_forms.txt#2 | sample_data\paper_14_doi_forms.txt#3 | sample_data\paper_15_custom_year_range.txt#1,"Kumar, A. | a kumar",7
+"Babbage, Charles",2,1850,Pre-Modern Computing Concepts | Historical Computing,sample_data\paper_05_invalid_years.txt#2 | sample_data\paper_15_custom_year_range.txt#0,,0
+"Hinton, Geoffrey",2,2012 | 2014,Dropout: A Simple Way to Prevent Neural Networks from Overfitting | Convolutional Neural Networks for Image Recognition,sample_data\paper_04_missing_doi.txt | sample_data\paper_11_missing_fields.txt,,0
+"Krizhevsky, Alex",2,2012 | 2014,Dropout: A Simple Way to Prevent Neural Networks from Overfitting | Convolutional Neural Networks for Image Recognition,sample_data\paper_04_missing_doi.txt | sample_data\paper_11_missing_fields.txt,,0
+"Sutskever, Ilya",2,2012 | 2014,Dropout: A Simple Way to Prevent Neural Networks from Overfitting | Convolutional Neural Networks for Image Recognition,sample_data\paper_04_missing_doi.txt | sample_data\paper_11_missing_fields.txt,,0
+"Bengio, Yoshua",1,2015,Réseaux de Neurones & Apprentissage Profond,sample_data\paper_10_html_entities.html,,0
+"Borgeaud, Sebastian",1,2022,"Scaling Language Models: Methods, Analysis and Insights",sample_data\paper_02_many_authors.html,,0
+"Buchatskaya, Elena",1,2022,"Scaling Language Models: Methods, Analysis and Insights",sample_data\paper_02_many_authors.html,,0
+"Cai, Trevor",1,2022,"Scaling Language Models: Methods, Analysis and Insights",sample_data\paper_02_many_authors.html,,0
+"Chang, Ming-Wei",1,2019,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,sample_data\paper_03_many_authors_text.txt,,0
+"Collobert, Ronan",1,2008,Deep Learning for NLP | DEEP LEARNING FOR NLP!,sample_data\paper_06_dup_title_a.html | sample_data\paper_07_dup_title_b.txt,,1
+"Devlin, Jacob",1,2019,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,sample_data\paper_03_many_authors_text.txt,,0
+"Goodfellow, Ian",1,2014,Generative Adversarial Networks: A Survey | Generative Adversarial Nets - Original Paper,sample_data\paper_08_dup_doi.html | sample_data\paper_09_doi_formats.txt,,1
+"Hoffmann, Jordan",1,2022,"Scaling Language Models: Methods, Analysis and Insights",sample_data\paper_02_many_authors.html,,0
+"Lecün, Yann",1,2015,Réseaux de Neurones & Apprentissage Profond,sample_data\paper_10_html_entities.html,,0
+"Lee, Kenton",1,2019,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,sample_data\paper_03_many_authors_text.txt,,0
+"McCulloch, Warren",1,,Neural Networks in Historical Perspective,sample_data\paper_05_invalid_years.txt#1,,0
+"Mensch, Arthur",1,2022,"Scaling Language Models: Methods, Analysis and Insights",sample_data\paper_02_many_authors.html,,0
+"Mirza, Mehdi",1,2014,Generative Adversarial Networks: A Survey | Generative Adversarial Nets - Original Paper,sample_data\paper_08_dup_doi.html | sample_data\paper_09_doi_formats.txt,,1
+"Parmar, Niki",1,2017,Attention Is All You Need,sample_data\paper_01_valid.html,,0
+"Pitts, Walter",1,,Neural Networks in Historical Perspective,sample_data\paper_05_invalid_years.txt#1,,0
+"Pouget-Abadie, Jean",1,2014,Generative Adversarial Networks: A Survey | Generative Adversarial Nets - Original Paper,sample_data\paper_08_dup_doi.html | sample_data\paper_09_doi_formats.txt,,1
+"Rutherford, Eliza",1,2022,"Scaling Language Models: Methods, Analysis and Insights",sample_data\paper_02_many_authors.html,,0
+"Salakhutdinov, Ruslan",1,2014,Dropout: A Simple Way to Prevent Neural Networks from Overfitting,sample_data\paper_04_missing_doi.txt,,0
+"Shazeer, Noam",1,2017,Attention Is All You Need,sample_data\paper_01_valid.html,,0
+"Srivastava, Nitish",1,2014,Dropout: A Simple Way to Prevent Neural Networks from Overfitting,sample_data\paper_04_missing_doi.txt,,0
+"Toutanova, Kristina",1,2019,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,sample_data\paper_03_many_authors_text.txt,,0
+"Turing, Alan",1,,Early Foundations of Artificial Intelligence,sample_data\paper_05_invalid_years.txt#0,,0
+"Vaswani, Ashish",1,2017,Attention Is All You Need,sample_data\paper_01_valid.html,,0
+"Warde-Farley, David",1,2014,Generative Adversarial Nets - Original Paper,sample_data\paper_09_doi_formats.txt,,0
+"Weston, Jason",1,2008,Deep Learning for NLP | DEEP LEARNING FOR NLP!,sample_data\paper_06_dup_title_a.html | sample_data\paper_07_dup_title_b.txt,,1
+"Xu, Bing",1,2014,Generative Adversarial Nets - Original Paper,sample_data\paper_09_doi_formats.txt,,0

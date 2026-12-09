@@ -1,0 +1,51 @@
+Title: Deep Learning for NLP
+Author(s): A. Kumar
+Year: 2020
+DOI: 10.2000/nlp.001
+Keywords: normalization
+Abstract: Title normalization sample.
+
+====
+
+Title: DEEP LEARNING FOR NLP!
+Author(s): Kumar, A.
+Year: 2020
+DOI: 10.2000/nlp.002
+Keywords: normalization
+Abstract: Case and punctuation variant.
+
+====
+
+Title:   deep   learning,  for NLP
+Author(s): a kumar
+Year: 2020
+DOI: 10.2000/nlp.003
+Keywords: normalization
+Abstract: Whitespace and punctuation variant.
+
+====
+
+Title: The Deep-Learning for NLP
+Author(s): A. Kumar
+Year: 2020
+DOI: 10.2000/nlp.004
+Keywords: normalization
+Abstract: Leading article and hyphen variant.
+
+====
+
+Title: Café Methods
+Author(s): Kumar, A.
+Year: 2021
+DOI: 10.2000/cafe.001
+Keywords: normalization
+Abstract: Accent variant.
+
+====
+
+Title: Cafe Methods
+Author(s): a kumar
+Year: 2021
+DOI: 10.2000/cafe.002
+Keywords: normalization
+Abstract: Accent-free variant.

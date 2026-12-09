@@ -23,6 +23,11 @@ from __future__ import annotations
 import os
 import sys
 import unittest
+import contextlib
+import io
+import json
+import tempfile
+from datetime import datetime
 
 # Ensure the project root is importable regardless of how tests are invoked.
 _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,12 +35,20 @@ if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
 
 from extractor.parser import split_authors, split_keywords, clean
-from extractor.validators import is_valid_year, find_doi, extract_year, validate_record
+from extractor.config import Config, DEFAULT_MAX_YEAR, DEFAULT_MIN_YEAR
+from extractor.validators import (
+    is_valid_year,
+    find_doi,
+    normalize_doi,
+    extract_year,
+    validate_record,
+)
 from extractor.duplicates import normalize_title, find_duplicates
 from extractor.models import PaperRecord
 from extractor.loader import load_records
 from extractor.parser import parse_record
-from main import run_pipeline
+from extractor.reports import author_summary, build_report_dict
+from main import main, run_pipeline
 
 
 # ---------------------------------------------------------------------------
@@ -240,10 +253,205 @@ class TestNormalizeTitle(unittest.TestCase):
         self.assertEqual(t1, t2)
 
     def test_none_input(self):
-        self.assertIsNone(normalize_title(None))
+        self.assertEqual(normalize_title(None), "")
 
     def test_empty_string(self):
-        self.assertIsNone(normalize_title(""))
+        self.assertEqual(normalize_title(""), "")
+
+    def test_required_title_variants_normalize_identically(self):
+        examples = [
+            "Deep Learning for NLP",
+            "DEEP LEARNING FOR NLP!",
+            "  deep   learning,  for NLP ",
+            "The Deep-Learning for NLP",
+        ]
+        self.assertEqual(
+            {normalize_title(title) for title in examples},
+            {"deep learning for nlp"},
+        )
+
+    def test_accents_and_html_entities_are_normalized(self):
+        self.assertEqual(normalize_title("Café & Résumé"), "cafe resume")
+        self.assertEqual(normalize_title("Fish &amp; Chips"), "fish chips")
+        self.assertEqual(normalize_title("Caf&eacute; Methods"), "cafe methods")
+
+
+# ---------------------------------------------------------------------------
+# normalize_doi
+# ---------------------------------------------------------------------------
+
+class TestNormalizeDoi(unittest.TestCase):
+    """Tests for canonical DOI cleanup and validation."""
+
+    def test_supported_prefixes_normalize_to_same_doi(self):
+        examples = [
+            "https://doi.org/10.1000/ABC.123",
+            "doi:10.1000/abc.123",
+            "DOI: 10.1000/ABC.123.",
+            "http://dx.doi.org/10.1000/abc.123",
+            "http://doi.org/10.1000/ABC.123",
+            "https://dx.doi.org/10.1000/ABC.123",
+            "doi.org/10.1000/ABC.123",
+            "DOI 10.1000/ABC.123",
+        ]
+        self.assertEqual(
+            [normalize_doi(value) for value in examples],
+            ["10.1000/abc.123"] * len(examples),
+        )
+
+    def test_strips_wrappers_and_decodes_url_escapes(self):
+        self.assertEqual(
+            normalize_doi('"[https://doi.org/10.1000%2FABC.123]"'),
+            "10.1000/abc.123",
+        )
+
+    def test_invalid_and_empty_values_return_none(self):
+        for value in (None, "", "   ", "not a DOI", "10.123/short", "10.1000/"):
+            with self.subTest(value=value):
+                self.assertIsNone(normalize_doi(value))
+
+    def test_is_valid_doi_uses_normalization(self):
+        from extractor.validators import is_valid_doi
+
+        self.assertTrue(is_valid_doi("DOI: 10.1000/ABC.123."))
+        self.assertFalse(is_valid_doi("not a DOI"))
+
+    def test_malformed_doi_issue_keeps_original_value(self):
+        record = _make_record(doi=" DOI: definitely-not-a-doi ")
+        validate_record(record)
+        self.assertIsNone(record.doi)
+        self.assertEqual(record.raw_doi, " DOI: definitely-not-a-doi ")
+        self.assertIn(
+            "Malformed DOI: ' DOI: definitely-not-a-doi '",
+            record.issues,
+        )
+
+
+# ---------------------------------------------------------------------------
+# Configurable year range and CLI
+# ---------------------------------------------------------------------------
+
+class TestYearConfig(unittest.TestCase):
+    """Tests for default/custom year ranges and CLI precedence."""
+
+    def test_default_and_custom_year_ranges(self):
+        default = Config()
+        self.assertEqual(default.min_year, DEFAULT_MIN_YEAR)
+        self.assertEqual(default.max_year, DEFAULT_MAX_YEAR)
+        self.assertEqual(DEFAULT_MIN_YEAR, 1900)
+        self.assertEqual(DEFAULT_MAX_YEAR, datetime.now().year + 1)
+        self.assertFalse(is_valid_year("1850", config=default))
+        self.assertTrue(is_valid_year("1850", config=Config(1800, 2030)))
+        self.assertTrue(is_valid_year("2030", config=Config(1800, 2030)))
+        self.assertTrue(is_valid_year("1850", Config(1800, 2030)))
+
+    def test_cli_rejects_min_year_above_max_year(self):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            result = main(
+                ["sample_data", "--min-year", "2030", "--max-year", "1800"]
+            )
+        self.assertEqual(result, 1)
+        self.assertIn("must be less than or equal to", stderr.getvalue())
+
+    def test_cli_years_override_json_config(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            config_path = os.path.join(temp_dir, "config.json")
+            output_dir = os.path.join(temp_dir, "output")
+            with open(config_path, "w", encoding="utf-8") as fh:
+                json.dump({"min_year": 1900, "max_year": 2025}, fh)
+
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                result = main(
+                    [
+                        "sample_data",
+                        "--config",
+                        config_path,
+                        "--min-year",
+                        "1800",
+                        "--max-year",
+                        "2030",
+                        "--format",
+                        "json",
+                        "--out",
+                        output_dir,
+                    ]
+                )
+            self.assertEqual(result, 0)
+            with open(
+                os.path.join(output_dir, "report.json"),
+                encoding="utf-8",
+            ) as fh:
+                report = json.load(fh)
+            custom_records = [
+                row for row in report["records"]
+                if "paper_15_custom_year_range" in row["source_file"]
+                and row["year"] in {"1850", "2030"}
+            ]
+            self.assertEqual(len(custom_records), 2)
+            self.assertTrue(
+                all(
+                    not any("Invalid year" in issue for issue in row["issues"])
+                    for row in custom_records
+                )
+            )
+
+
+# ---------------------------------------------------------------------------
+# Author publication counts
+# ---------------------------------------------------------------------------
+
+class TestAuthorSummary(unittest.TestCase):
+    """Tests author grouping, duplicate handling, and publication counts."""
+
+    def test_multi_author_merged_names_and_duplicate_publications(self):
+        records = [
+            _make_record(
+                source_file="one.txt",
+                title="The Café Paper!",
+                authors=["A. Kumar", "A. Kumar", "Jones, B."],
+                year="2020",
+                doi="10.1000/paper.1",
+            ),
+            _make_record(
+                source_file="duplicate.txt",
+                title="Cafe Paper",
+                authors=["Kumar, A.", "B. Jones"],
+                year="2020",
+                doi="10.1000/paper.2",
+            ),
+            _make_record(
+                source_file="two.txt",
+                title="A Different Paper",
+                authors=["a kumar", "A. Kumar", "Other, C."],
+                year="2021",
+                doi="10.1000/paper.3",
+            ),
+            _make_record(
+                source_file="no_authors.txt",
+                title="Unknown Author Paper",
+                authors=["", "  "],
+                year="2022",
+                doi="10.1000/paper.4",
+            ),
+        ]
+
+        summary = author_summary(records)
+        kumar = summary["a kumar"]
+        self.assertEqual(kumar["publication_count"], 2)
+        self.assertEqual(kumar["paper_count"], 2)
+        self.assertEqual(kumar["duplicate_records"], 1)
+        self.assertEqual(kumar["display_name"], "A. Kumar")
+        self.assertEqual(kumar["years"], ["2020", "2021"])
+        self.assertEqual(len(kumar["source_files"]), 3)
+        self.assertIn("A. Kumar", kumar["merged_names"] + [kumar["display_name"]])
+        self.assertIn("Kumar, A.", kumar["merged_names"])
+        self.assertIn("a kumar", kumar["merged_names"])
+
+        report = build_report_dict(records, {"by_title": [], "by_doi": []})
+        self.assertEqual(report["records_without_authors"], 1)
+        self.assertEqual(report["author_counts"][0]["publication_count"], 2)
 
 
 # ---------------------------------------------------------------------------
@@ -332,6 +540,14 @@ class TestFindDuplicates(unittest.TestCase):
         r1 = _make_record(source_file="a.txt", title=None, doi="10.1/a")
         r2 = _make_record(source_file="b.txt", title=None, doi="10.1/b")
         result = find_duplicates([r1, r2])
+        self.assertEqual(result["by_title"], [])
+
+    def test_empty_title_is_not_a_duplicate_key(self):
+        records = [
+            _make_record(source_file="a.txt", title="", doi="10.1000/a"),
+            _make_record(source_file="b.txt", title=None, doi="10.1000/b"),
+        ]
+        result = find_duplicates(records)
         self.assertEqual(result["by_title"], [])
 
 
@@ -439,6 +655,46 @@ class TestEndToEnd(unittest.TestCase):
         """paper_08 and paper_09 share DOI 10.1000/abc.123."""
         doi_groups = self.duplicates.get("by_doi", [])
         self.assertGreater(len(doi_groups), 0, "Expected at least one DOI duplicate group")
+
+    def test_prefixed_doi_samples_normalize_and_keep_raw_values(self):
+        samples = [
+            record for record in self.records
+            if "paper_14_doi_forms" in record.source_file
+        ]
+        self.assertEqual(len(samples), 4)
+        self.assertEqual(
+            {record.doi for record in samples},
+            {"10.2000/doi.forms.123"},
+        )
+        self.assertEqual(
+            {record.normalized_title for record in samples},
+            {"doi prefix normalization sample"},
+        )
+        self.assertTrue(all(record.raw_doi for record in samples))
+        groups = [
+            group for group in self.duplicates["by_doi"]
+            if group["key"] == "10.2000/doi.forms.123"
+        ]
+        self.assertTrue(groups)
+        self.assertTrue(all(title == "DOI Prefix Normalization Sample"
+                            for title in groups[0]["raw_titles"]))
+
+    def test_title_variants_are_cached_and_grouped(self):
+        samples = [
+            record for record in self.records
+            if "paper_13_title_normalization" in record.source_file
+        ]
+        self.assertEqual(
+            {record.normalized_title for record in samples},
+            {"deep learning for nlp", "cafe methods"},
+        )
+        self.assertTrue(
+            any(
+                len(group["raw_titles"]) >= 4
+                and group["key"] == "deep learning for nlp"
+                for group in self.duplicates["by_title"]
+            )
+        )
 
     def test_invalid_years_flagged(self):
         """Records with '20211', 'abcd', '1850' must have an Invalid year issue."""
