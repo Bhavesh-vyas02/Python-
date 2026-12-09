@@ -1,8 +1,8 @@
 {
   "summary": {
     "total_records": 26,
-    "complete_records": 7,
-    "incomplete_records": 19,
+    "complete_records": 4,
+    "incomplete_records": 22,
     "duplicate_title_groups": 3,
     "duplicate_doi_groups": 2,
     "records_without_authors": 1
@@ -15,8 +15,7 @@
       "years": [
         "2020",
         "2021",
-        "2022",
-        "2030"
+        "2022"
       ],
       "titles": [
         "Deep Learning for NLP",
@@ -51,9 +50,7 @@
       "display_name": "Babbage, Charles",
       "publication_count": 2,
       "paper_count": 2,
-      "years": [
-        "1850"
-      ],
+      "years": [],
       "titles": [
         "Pre-Modern Computing Concepts",
         "Historical Computing"
@@ -567,8 +564,7 @@
       "years": [
         "2020",
         "2021",
-        "2022",
-        "2030"
+        "2022"
       ],
       "titles": [
         "Deep Learning for NLP",
@@ -603,9 +599,7 @@
       "display_name": "Babbage, Charles",
       "publication_count": 2,
       "paper_count": 2,
-      "years": [
-        "1850"
-      ],
+      "years": [],
       "titles": [
         "Pre-Modern Computing Concepts",
         "Historical Computing"
@@ -1113,7 +1107,6 @@
   ],
   "records_without_authors": 1,
   "years": {
-    "1850": 2,
     "2008": 2,
     "2012": 1,
     "2014": 3,
@@ -1123,8 +1116,7 @@
     "2020": 4,
     "2021": 2,
     "2022": 5,
-    "2030": 1,
-    "Unknown/Invalid": 3
+    "Unknown/Invalid": 6
   },
   "incomplete": [
     {
@@ -1157,6 +1149,15 @@
       ],
       "issues": [
         "Missing year"
+      ],
+      "completeness_pct": 83.3
+    },
+    {
+      "source_file": "sample_data\\paper_05_invalid_years.txt#2",
+      "title": "Pre-Modern Computing Concepts",
+      "missing_fields": [],
+      "issues": [
+        "Invalid year: '1850' (allowed 1900-2027)"
       ],
       "completeness_pct": 83.3
     },
@@ -1363,6 +1364,24 @@
         "Duplicate DOI with paper_14_doi_forms.txt#2"
       ],
       "completeness_pct": 100.0
+    },
+    {
+      "source_file": "sample_data\\paper_15_custom_year_range.txt#0",
+      "title": "Historical Computing",
+      "missing_fields": [],
+      "issues": [
+        "Invalid year: '1850' (allowed 1900-2027)"
+      ],
+      "completeness_pct": 83.3
+    },
+    {
+      "source_file": "sample_data\\paper_15_custom_year_range.txt#1",
+      "title": "Future Publication Sample",
+      "missing_fields": [],
+      "issues": [
+        "Invalid year: '2030' (allowed 1900-2027)"
+      ],
+      "completeness_pct": 83.3
     }
   ],
   "duplicates": {
@@ -1613,8 +1632,10 @@
         "analytical engine"
       ],
       "abstract": "An exploration of mechanical computing concepts predating the digital computing era, including the analytical and difference engines.",
-      "completeness_pct": 100.0,
-      "issues": []
+      "completeness_pct": 83.3,
+      "issues": [
+        "Invalid year: '1850' (allowed 1900-2027)"
+      ]
     },
     {
       "source_file": "sample_data\\paper_06_dup_title_a.html",
@@ -2024,8 +2045,10 @@
         "computing"
       ],
       "abstract": "An older publication accepted only with a widened year range.",
-      "completeness_pct": 100.0,
-      "issues": []
+      "completeness_pct": 83.3,
+      "issues": [
+        "Invalid year: '1850' (allowed 1900-2027)"
+      ]
     },
     {
       "source_file": "sample_data\\paper_15_custom_year_range.txt#1",
@@ -2042,8 +2065,10 @@
         "sample"
       ],
       "abstract": "A future publication accepted only with a widened year range.",
-      "completeness_pct": 100.0,
-      "issues": []
+      "completeness_pct": 83.3,
+      "issues": [
+        "Invalid year: '2030' (allowed 1900-2027)"
+      ]
     }
   ]
 }
