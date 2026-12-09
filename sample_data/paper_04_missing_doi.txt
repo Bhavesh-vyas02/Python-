@@ -1,0 +1,7 @@
+Title: Dropout: A Simple Way to Prevent Neural Networks from Overfitting
+Author(s): Srivastava, Nitish; Hinton, Geoffrey; Krizhevsky, Alex; Sutskever, Ilya; Salakhutdinov, Ruslan
+Year: 2014
+Keywords: dropout, regularization, neural networks, overfitting, deep learning
+Abstract: We describe a technique called Dropout that addresses the problem of overfitting
+in neural networks. The key idea is to randomly drop units along with their connections
+from the neural network during training. This prevents units from co-adapting too much.

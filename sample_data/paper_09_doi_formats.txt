@@ -1,0 +1,8 @@
+Title: Generative Adversarial Nets - Original Paper
+Author(s): Goodfellow, Ian; Pouget-Abadie, Jean; Mirza, Mehdi; Xu, Bing; Warde-Farley, David
+Year: 2014
+DOI: doi:10.1000/ABC.123
+Keywords: GAN, generative adversarial network, unsupervised learning
+Abstract: Same DOI as paper_08 but supplied with a "doi:" prefix and a
+different title. Used to test duplicate-DOI detection with title conflict,
+and to verify that the doi: prefix is correctly stripped during normalisation.

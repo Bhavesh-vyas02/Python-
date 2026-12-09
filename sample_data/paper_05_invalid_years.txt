@@ -1,0 +1,27 @@
+Title: Early Foundations of Artificial Intelligence
+Author(s): Turing, Alan
+Year: 20211
+DOI: 10.1000/invalid.year.test.001
+Keywords: AI, foundations, Turing, computation
+Abstract: This paper explores foundational concepts in artificial intelligence
+as proposed in early theoretical frameworks of computation and machine thought.
+
+====
+
+Title: Neural Networks in Historical Perspective
+Author(s): McCulloch, Warren; Pitts, Walter
+Year: abcd
+DOI: 10.1000/invalid.year.test.002
+Keywords: neural networks, history, perceptron, early AI
+Abstract: A historical review of neural network models from early cybernetics
+through modern deep learning architectures.
+
+====
+
+Title: Pre-Modern Computing Concepts
+Author(s): Babbage, Charles
+Year: 1850
+DOI: 10.1000/invalid.year.test.003
+Keywords: computing, history, difference engine, analytical engine
+Abstract: An exploration of mechanical computing concepts predating the
+digital computing era, including the analytical and difference engines.

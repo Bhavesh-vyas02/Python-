@@ -1,0 +1,4 @@
+Title: Convolutional Neural Networks for Image Recognition
+Author(s): Krizhevsky, Alex; Sutskever, Ilya; Hinton, Geoffrey
+Year: 2012
+DOI: 10.1145/3065386

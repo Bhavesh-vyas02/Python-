@@ -1,0 +1,8 @@
+Title: DEEP LEARNING FOR NLP!
+Author(s): Collobert, Ronan; Weston, Jason
+Year: 2008
+DOI: 10.9999/different.doi.456
+Keywords: deep learning, NLP, text classification
+Abstract: This record intentionally duplicates the title of paper_06 with
+different capitalisation and punctuation to test title normalisation logic.
+The DOI is intentionally different to trigger a conflict flag.
